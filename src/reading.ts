@@ -65,7 +65,7 @@ export function readableText(source: string, includeCode = false): { text: strin
   }
   text = kept.join('\n');
 
-  text = text.replace(/\$\$[\s\S]*?\$\$/g, ' ').replace(/\$(?!\s)[^$\n]*?(?<!\s)\$/g, ' ');
+  text = text.replace(/\$\$[\s\S]*?\$\$/g, ' ').replace(/\$(?!\s)(?:[^$\n]*[^\s$])?\$/g, ' ');
 
   let images = 0;
   text = text.replace(/!\[\[([^\]|#]+)[^\]]*\]\]/g, (_m, target: string) => {
